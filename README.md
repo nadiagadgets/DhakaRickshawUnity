@@ -1,31 +1,53 @@
-# ঢাকার রিকশা: Unity (C#) সংস্করণ
+# Dhaka Rickshaw Unity
 
-শহর, গাড়ি, ট্রাফিক সিগন্যাল, যাত্রী ও গন্তব্যের মিশন, ক্যামেরা আর HUD পুরোটাই C# স্ক্রিপ্টে লেখা।
-এডিটরে কিছু সাজাতে হয় না, Play চাপলেই সব নিজে তৈরি হয়।
+বাংলাদেশের ঢাকার পরিবেশে তৈরি একটি ছোট Unity 3D রিকশা ড্রাইভিং গেমের সোর্স প্রজেক্ট। শহর, রাস্তা, ভবন, গাছ, ট্রাফিক, সিগন্যাল, রিকশা, যাত্রী মিশন এবং HUD C# স্ক্রিপ্ট দিয়ে রানটাইমে তৈরি হয়।
 
-## চালানোর নিয়ম
-1. Unity Hub থেকে নতুন **3D** প্রজেক্ট বানান (Unity 2021 LTS বা নতুন, Built-in বা URP দুটোই চলবে)।
-2. এই `Assets/Scripts` ফোল্ডারটা আপনার প্রজেক্টের `Assets` ফোল্ডারে কপি করুন।
-3. কোনো দৃশ্য (Scene) খোলা রেখে **Play** চাপুন।
-4. Unity 6 বা নতুন Input System থাকলে: `Edit > Project Settings > Player > Active Input Handling` এ **Both** বেছে নিন।
+## Unity দিয়ে চালু করার নিয়ম
 
-## নিয়ন্ত্রণ
-- ↑ / W চালান, ↓ বা Space ব্রেক, ← → ঘোরান, Left Shift গতি বাড়ান
-- ফোনের জন্য পর্দায় ▲ ব্রেক ⚡ ◀ ▶ বোতাম আছে
+1. GitHub থেকে **Code → Download ZIP** দিয়ে রিপোজিটরিটি ডাউনলোড করুন, অথবা Git দিয়ে Clone করুন।
+2. ZIP হলে Extract করুন।
+3. Unity Hub খুলে **Add → Add project from disk** নির্বাচন করুন।
+4. Extract/Clone করা `DhakaRickshawUnity` ফোল্ডারটি নির্বাচন করুন।
+5. Unity Editor খুললে `Assets/Scenes/Main.unity` Scene খুলুন।
+6. Play চাপুন।
 
-## ফাইল
-| ফাইল | কাজ |
-|---|---|
-| GameBootstrap.cs | Play চাপলে সব তৈরি করে, রিকশার মডেলও বানায় |
-| CityBuilder.cs | রাস্তা, দালান, গাছ, সিগন্যাল ও গাড়ি বসায় |
-| TrafficLight.cs | লাল-হলুদ-সবুজ বাতির চক্র |
-| TrafficCar.cs | গাড়ি বাঁ লেনে চলে, লাল বাতিতে থামে, লাইন ধরে |
-| RickshawController.cs | রিকশার গতি, ব্রেক, স্টিয়ারিং, লাল বাতি ও ধাক্কার জরিমানা |
-| PassengerSystem.cs | যাত্রী তোলা, গন্তব্য, ভাড়া ও সময় |
-| CameraFollow.cs | পেছন থেকে অনুসরণ করা ক্যামেরা |
-| GameHud.cs | স্কোর, সময়, মিশন ও স্পর্শ বোতাম |
+**প্রস্তাবিত Unity সংস্করণ:** Unity 2022.3 LTS (ProjectVersion ফাইলে নির্দিষ্ট করা)।
 
-## সুন্দর করার পরের ধাপ
-- `CityBuilder.cs` এর কিউব-গোলকের বদলে আপনার নিজের 3D মডেল (Asset Store বা Blender) বসান।
-- `Mat(...)` এর রঙের জায়গায় টেক্সচার দিন (ফুটপাতের টাইলস, দালানের জানালা)।
-- URP বা HDRP, Post Processing (Bloom, Ambient Occlusion) আর স্কাইবক্স চালু করলে ছবি অনেক বদলে যাবে।
+## কন্ট্রোল
+
+- **↑ / W:** সামনে চলা
+- **↓ / Space:** ব্রেক
+- **← / →:** বামে/ডানে ঘোরা
+- **Left Shift:** Boost
+- মোবাইল: স্ক্রিনে থাকা টাচ বোতাম ব্যবহার করুন।
+
+যদি কীবোর্ড কন্ট্রোল কাজ না করে, Unity-তে **Edit → Project Settings → Player → Active Input Handling** থেকে **Both** নির্বাচন করে Editor Restart করুন।
+
+## প্রজেক্ট কাঠামো
+
+```
+DhakaRickshawUnity/
+├── Assets/
+│   ├── Scenes/
+│   │   └── Main.unity
+│   └── Scripts/
+│       ├── CameraFollow.cs
+│       ├── CityBuilder.cs
+│       ├── GameBootstrap.cs
+│       ├── GameHud.cs
+│       ├── PassengerSystem.cs
+│       ├── RickshawController.cs
+│       ├── TrafficCar.cs
+│       └── TrafficLight.cs
+├── Packages/
+│   └── manifest.json
+├── ProjectSettings/
+│   ├── EditorBuildSettings.asset
+│   └── ProjectVersion.txt
+└── README.md
+```
+
+## নোট
+
+- গেমের বেশিরভাগ অবজেক্ট প্রিমিটিভ 3D শেপ দিয়ে তৈরি; আলাদা 3D মডেল/টেক্সচার এখনো যোগ করা হয়নি।
+- Unity Editor-এ খুলে Play করে পরীক্ষা করুন। এই পরিবেশে Unity Editor চালিয়ে build বা runtime test করা হয়নি।
